@@ -25,10 +25,10 @@ trade in small slices, and exit on a clear reversal):
   on EMA(8) < EMA(21) and lost ~$8 on the dev window; selling strength and
   buying weakness scores better and also trades more often in a steady
   trend, which is what the race guardrail needs.)
-- Pace rule: until 24 filled trades are banked, trim actions also fire on
+- Pace rule: until 30 filled trades are banked, trim actions also fire on
   milder 5-bar returns (sell above +10 bps, buy back below +5 bps), so the
   bot reaches the race guardrail (>= 20 trades per 240 bars) even in a
-  steady trend where the core alone would sit still. Once 24 trades are
+  steady trend where the core alone would sit still. Once 30 trades are
   banked the pace rule goes quiet and the bot trades on signal only.
 - Flat bars (close unchanged) produce no new signal and no order.
 - Every order caps max_slippage_bps at 100 (1% past the latest close).
@@ -52,7 +52,7 @@ TRIM_SELL_R5_BPS = 35.0   # sell a slice into 5-bar strength above this
 TRIM_BUY_R5_BPS = -5.0    # buy a slice back on a 5-bar dip below this
 PACE_SELL_R5_BPS = 10.0   # pace rule: milder sell threshold while <24 trades banked
 PACE_BUY_R5_BPS = 5.0     # pace rule: milder rebuy threshold while <24 trades banked
-PACE_TRADES = 24
+PACE_TRADES = 30
 
 closes = []          # float USD closes, oldest first
 base_target = 0.0    # 0.0 flat / 1.0 long, from the 30-bar return hysteresis
